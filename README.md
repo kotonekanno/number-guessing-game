@@ -32,7 +32,7 @@
    ```bash
    mvn spring-boot:run
    ```
-6. `http://localhost:8080/`にアクセス
+6. http://localhost:8080/ にアクセス
 
 ## ディレクトリ構成
 
