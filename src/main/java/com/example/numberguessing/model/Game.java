@@ -19,15 +19,19 @@ public class Game {
 
   public String guess(int num) {
     currentTry++;
-    if (num == answer) {
-      finished = true;
-      return "あたり！ 正解は " + answer + " です！";
+    if (1 <= num && num <= maxCount) {
+      if (num == answer) {
+        finished = true;
+        return "あたり！ 正解は " + answer + " です！";
+      }
+      if (currentTry >= maxCount) {
+        finished = true;
+        return "残念！ 正解は " + answer + " でした";
+      }
+      return num < answer ? "はずれ！ それより大きいよ" : "はずれ！ それより小さいよ";
+    } else {
+      return "error";
     }
-    if (currentTry >= maxCount) {
-      finished = true;
-      return "残念！ 正解は " + answer + " でした";
-    }
-    return num < answer ? "はずれ！ それより大きいよ" : "はずれ！ それより小さいよ";
   }
 
   public boolean isFinished() {
@@ -46,3 +50,4 @@ public class Game {
     return maxAnswer;
   }
 }
+
